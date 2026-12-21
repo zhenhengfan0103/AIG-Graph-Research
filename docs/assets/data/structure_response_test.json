@@ -1,0 +1,24 @@
+{
+  "n_designs": 27,
+  "n_pairs": 351,
+  "features_used": [
+    "avg_deg",
+    "inv_edge_ratio",
+    "max_depth",
+    "crit_path_inv_ratio",
+    "mean_fanout",
+    "and_ninv0_ratio",
+    "and_ninv1_ratio",
+    "and_ninv2_ratio",
+    "node_type_0_ratio",
+    "node_type_1_ratio",
+    "node_type_2_ratio",
+    "log_num_nodes",
+    "log_max_fanout"
+  ],
+  "spearman_rho": -0.11076923076923077,
+  "n_permutations": 2000,
+  "seed": 2026,
+  "two_sided_p_value": 0.263368315842079,
+  "nearest_neighbor_matches": 2
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b3b">
+  <title>AIG 圖論與跨電路泛化 | 圖形理論研究專題</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">⌘</span><span>AIG<span class="brand-light"> / </span>研究專題</span></a>
+    <nav aria-label="主要導覽">
+      <a href="#method">研究方法</a><a href="#structure">圖結構</a><a href="#compare">模型比較</a><a href="#circuits">電路分析</a><a href="#evidence">實驗證據</a><a href="#project">專題資訊</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> GRAPH THEORY · OPENABC-D</p>
+        <h1>AIG 圖論特徵對邏輯合成預測與跨電路泛化之影響</h1>
+        <p class="lead">電路結構能讓預測更準確嗎？透過特徵消融、電路編號與打亂對照，檢視模型面對已知與未見電路時的表現。</p>
+        <div class="actions"><a class="button primary" href="#compare">探索實驗結果 <span aria-hidden="true">↗</span></a><a class="button secondary" href="#method">了解研究方法</a></div>
+      </div>
+      <div class="hero-art" aria-label="示意 AIG 圖，含反相邊">
+        <div class="art-head"><span>FIG. 00</span><span>AIG 示意</span></div>
+        <svg viewBox="0 0 400 270" role="img" aria-label="由輸入經過雙輸入 AND 閘到輸出的有向圖，橘色虛線為反相邊">
+          <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#74cbbd"/></marker><marker id="invArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#ff9b77"/></marker></defs>
+          <g class="edges" fill="none" stroke="#74cbbd" stroke-width="2.5" marker-end="url(#arrow)">
+            <path d="M53 45 L139 93"/><path d="M53 112 L139 101"/><path d="M53 198 L139 179"/><path d="M177 99 L254 130"/><path d="M177 177 L254 143"/><path d="M293 137 L352 137"/>
+          </g>
+          <path d="M53 239 L141 184" fill="none" stroke="#ff9b77" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#invArrow)"/>
+          <g fill="#203e50" stroke="#74cbbd" stroke-width="2"><circle cx="38" cy="37" r="15"/><circle cx="38" cy="112" r="15"/><circle cx="38" cy="198" r="15"/><circle cx="38" cy="248" r="15"/><rect x="139" y="79" width="39" height="39" rx="10"/><rect x="139" y="157" width="39" height="39" rx="10"/><rect x="254" y="117" width="39" height="39" rx="10"/><circle cx="365" cy="137" r="15"/></g>
+          <g fill="#ecf7f5" text-anchor="middle" font-size="13" font-family="system-ui"><text x="38" y="42">a</text><text x="38" y="117">b</text><text x="38" y="203">c</text><text x="38" y="253">d</text><text x="158" y="103">∧</text><text x="158" y="181">∧</text><text x="273" y="141">∧</text><text x="365" y="142">y</text></g>
+        </svg>
+        <div class="art-legend"><span><i class="line teal"></i> 訊號方向</span><span><i class="line coral"></i> 反相邊</span></div>
+        <button type="button" class="art-toggle" id="inversion-toggle" aria-pressed="false">查看反相邊說明</button>
+        <p id="inversion-note" class="art-note" hidden>反相邊將來源訊號取反後傳入 AND 閘。圖中 d 到下方 AND 閘的橘色虛線代表這個動作。</p>
+        <p class="art-note">教學示意圖，非資料集中的實際電路。</p>
+      </div>
+    </section>
+    <section class="metrics" aria-label="研究規模">
+      <div><strong>27</strong><span>張 AIG 電路</span></div>
+      <div><strong>40,500</strong><span>筆合成樣本</span></div>
+      <div><strong>16</strong><span>項全圖特徵</span></div>
+      <div><strong>3</strong><span>組模型種子</span></div>
+    </section>
+    <section class="section" id="method">
+      <p class="kicker">01 / RESEARCH DESIGN</p><h2>研究方法</h2>
+      <p class="section-intro">AIG 是帶有反相邊屬性的有向無環圖。每筆樣本包含初始電路與 20 步操作序列，預測目標為各電路標準化後的最終 AND 閘數。</p>
+      <div class="flow"><div><b>01</b><h3>分析圖結構</h3><p>萃取規模、扇出、最長路徑與反相比例。</p></div><div><b>02</b><h3>訓練模型</h3><p>比較操作次數、順序及圖特徵組合。</p></div><div><b>03</b><h3>進行對照</h3><p>固定切分，交換圖特徵並重新訓練。</p></div><div><b>04</b><h3>分析誤差</h3><p>逐電路比較 MSE 與特徵置換敏感度。</p></div></div>
+      <div class="split-grid"><article class="panel"><span class="tag">set1</span><h3>已知電路，未見序列</h3><p>27 張電路皆出現在訓練與測試。依序列切分，測試新序列的預測。</p></article><article class="panel"><span class="tag warm">set2</span><h3>未見電路</h3><p>14 張訓練、4 張驗證、9 張測試。測試電路的規模也超出訓練範圍。</p></article></div>
+      <div class="model-cards"><article><span class="model-code">M1-count</span><h3>操作次數</h3><p>7 種操作的出現比例，所有電路共用同一預測規則。</p></article><article><span class="model-code">M2-order</span><h3>操作次數＋順序</h3><p>再加入 20 步位置編碼，辨識操作順序。</p></article><article><span class="model-code">M2-topo</span><h3>順序＋圖特徵</h3><p>再加入 16 項電路統計，檢驗結構資訊的額外價值。</p></article></div>
+    </section>
+    <section class="section" id="structure">
+      <p class="kicker">02 / GRAPH STRUCTURE</p><h2>探索 27 張電路的結構</h2>
+      <p class="section-intro">橫軸為節點數的對數尺度，縱軸為全圖反相邊比例。選取圖上的電路，可查看其深度與最長路徑統計。</p>
+      <div class="panel">
+        <div class="scatter-legend"><span><i class="legend-dot train"></i>set2 訓練</span><span><i class="legend-dot val"></i>set2 驗證</span><span><i class="legend-dot test"></i>set2 測試</span></div>
+        <svg id="scatter" class="scatter" viewBox="0 0 760 350" role="group" aria-label="電路節點數與反相邊比例散點圖"></svg>
+        <label class="field-label" for="graph-select">選取電路</label><select id="graph-select"></select>
+        <div id="graph-stats" class="stat-strip" aria-live="polite"></div>
+        <p class="chart-note">測試電路的節點數皆高於訓練與驗證電路。此分佈讓未見電路與規模外推的影響難以分開判定。</p>
+      </div>
+    </section>
+    <section class="section tinted" id="compare">
+      <p class="kicker">03 / MODEL COMPARISON</p><h2>模型比較</h2>
+      <p class="section-intro">切換評估情境，查看三種模型的平均 MSE。數值越低代表預測誤差越小。</p>
+      <div class="panel chart-panel">
+        <div class="segmented" id="scenario-controls" aria-label="評估情境">
+          <button type="button" data-scenario="s1" aria-pressed="true">set1 測試</button>
+          <button type="button" data-scenario="val" aria-pressed="false">set2 驗證</button>
+          <button type="button" data-scenario="test" aria-pressed="false">set2 測試</button>
+        </div>
+        <div id="model-chart" class="bar-chart" aria-live="polite"></div>
+        <p id="scenario-note" class="chart-note"></p>
+      </div>
+      <div class="callout"><b>如何解讀？</b> 在 set1，加入圖特徵後 MSE 明顯下降。在 set2 的大型測試電路，誤差上升。規模與未見電路效應尚未完全分離。</div>
+    </section>
+    <section class="section" id="circuits">
+      <p class="kicker">04 / PER-CIRCUIT ANALYSIS</p><h2>逐電路誤差分析</h2>
+      <p class="section-intro">選擇 set2 的任一測試電路，查看操作序列模型與圖特徵模型的誤差差距。</p>
+      <div class="panel">
+        <label class="field-label" for="design-select">測試電路</label><select id="design-select"></select>
+        <div id="design-stats" class="stat-strip" aria-live="polite"></div>
+        <div id="design-chart" class="bar-chart" aria-live="polite"></div>
+        <p id="design-note" class="chart-note"></p>
+      </div>
+    </section>
+    <section class="section tinted" id="evidence">
+      <p class="kicker">05 / EXPERIMENTAL EVIDENCE</p><h2>對照實驗與證據</h2>
+      <p class="section-intro">交換電路間的圖特徵，觀察模型是否依賴正確的對應關係。測試時打亂與打亂後重訓回答不同問題。</p>
+      <div class="split-grid"><article class="panel"><span class="tag">對照 A</span><h3>僅測試時打亂</h3><p>固定模型，交換測試電路的圖特徵。比較真實 MSE 與 100 次打亂的中位數。</p></article><article class="panel"><span class="tag warm">對照 B</span><h3>打亂後重新訓練</h3><p>重新配對電路與圖特徵，再訓練 20 次。檢查固定特徵是否可能充當電路識別線索。</p></article></div>
+      <div class="panel evidence-panel"><label for="shuffle-select" class="field-label">選擇對照情境</label><select id="shuffle-select"><option value="set1">set1 測試</option><option value="set2">set2 測試</option><option value="val">set2 驗證</option></select><div id="shuffle-table" aria-live="polite"></div></div>
+      <div class="callout"><b>研究限制</b> 電路數只有 27 張。圖特徵可能充當電路身分線索，仍需更多分組驗證。特徵置換敏感度也會受到特徵相關性影響。標準化使用每張電路全部 1,500 筆真實結果。</div>
+      <h3 class="gallery-title">完整研究圖表</h3><p class="muted">點選圖表可開啟原始高解析度圖片。</p>
+      <div id="gallery" class="gallery"></div>
+    </section>
+    <section class="section" id="project">
+      <p class="kicker">06 / PROJECT INFORMATION</p><h2>專題資訊</h2>
+      <div class="split-grid">
+        <article class="panel"><h3>執行方式</h3><p>在含有資料與 <code>dataset_tools</code> 的專案根目錄建立虛擬環境並安裝依賴。</p>
+          <pre><code>python -m venv .venv
+python -m pip install -r requirements.txt
+python analyze_graphs_final.py
+python run_final_suite.py
+python plot_results.py</code></pre><p class="muted">請使用虛擬環境內的 Python 執行。完整實驗需 CPU 訓練時間。</p></article>
+        <article class="panel"><h3>成員與分工</h3><p id="team-info">成員資料待填寫，請於 app.js 的 projectInfo 更新。</p><h3>AI 使用揭露</h3><p id="ai-info"></p></article>
+      </div>
+      <article class="panel sources"><h3>資料與參考文獻</h3><ul>
+        <li><a href="https://arxiv.org/abs/2110.11292">OpenABC-D 原始論文</a></li>
+        <li><a href="https://zenodo.org/records/6399454">OpenABC-D 官方資料發布頁</a></li>
+        <li><a href="https://github.com/NYU-MLDA/OpenABC">OpenABC 官方程式碼</a></li>
+        <li><a href="https://people.eecs.berkeley.edu/~alanmi/abc/abc.htm">ABC 邏輯合成工具</a></li>
+      </ul><p>資料讀取與評測協議由課程提供。圖特徵萃取、消融與打亂實驗由專題研究設計。</p></article>
+      <details class="panel downloads"><summary>下載實驗資料與紀錄</summary><div id="downloads"></div></details>
+    </section>
+  </main>
+  <footer><span>AIG × Graph Theory</span><a href="#home">回到頁首 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+openabc_data/** -text
+results_final/** -text
+docs/assets/data/** -text
+docs/assets/figures/** -text

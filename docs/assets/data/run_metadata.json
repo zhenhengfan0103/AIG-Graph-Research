@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-12-19T18:32:29",
+  "protocol_version": "course-v1.1",
+  "validation_seed": 2026,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "splits": [
+    "set1",
+    "set2"
+  ],
+  "retrain_permutations": 20,
+  "test_time_permutations": 100,
+  "perm_importance_scope": "graph_features_only_circuit_level_derangement (16 features, 20 repeats x 3 seeds)",
+  "reg_hgb_params": {
+    "max_iter": 300,
+    "learning_rate": 0.06,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 30,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "max_features": 0.8
+  },
+  "feature_sets": {
+    "scale": [
+      "num_nodes",
+      "num_edges",
+      "avg_deg"
+    ],
+    "scale_free": [
+      "avg_deg",
+      "inv_edge_ratio",
+      "crit_path_inv_ratio",
+      "and_ninv0_ratio",
+      "and_ninv1_ratio",
+      "and_ninv2_ratio",
+      "node_type_0_ratio",
+      "node_type_1_ratio",
+      "node_type_2_ratio"
+    ],
+    "scale_free_plus_ndepth": [
+      "avg_deg",
+      "inv_edge_ratio",
+      "crit_path_inv_ratio",
+      "and_ninv0_ratio",
+      "and_ninv1_ratio",
+      "and_ninv2_ratio",
+      "node_type_0_ratio",
+      "node_type_1_ratio",
+      "node_type_2_ratio",
+      "norm_depth"
+    ],
+    "full_topo": [
+      "num_nodes",
+      "num_edges",
+      "avg_deg",
+      "inv_edge_ratio",
+      "max_depth",
+      "crit_path_inv_ratio",
+      "max_fanout",
+      "mean_fanout",
+      "std_fanout",
+      "p95_fanout",
+      "and_ninv0_ratio",
+      "and_ninv1_ratio",
+      "and_ninv2_ratio",
+      "node_type_0_ratio",
+      "node_type_1_ratio",
+      "node_type_2_ratio"
+    ]
+  },
+  "environment": {
+    "python": "3.11.4",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "torch": "2.15.0+cpu"
+  },
+  "timings_sec": {
+    "phase1_ablation_sec": 275.19,
+    "phase2_hyperparam_sec": 51.66,
+    "phase3a_test_shuffle_sec": 254.14,
+    "phase3b_retrain_shuffle_sec": 322.9,
+    "phase4_posthoc_sec": 77.41,
+    "total_sec": 981.58
+  }
+}
