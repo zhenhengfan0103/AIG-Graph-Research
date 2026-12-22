@@ -117,6 +117,12 @@ select { color: var(--ink); background: var(--white); border: 1px solid #aabbb8;
 pre { overflow-x: auto; background: var(--ink); color: #e2f3ef; border-radius: 10px; padding: 15px; font-size: .82rem; line-height: 1.6; }
 code { font-family: ui-monospace, Consolas, monospace; }
 .sources, .downloads { margin-top: 16px; }
+.team-table-wrap { overflow-x: auto; margin: 12px 0 22px; }
+.team-table { width: 100%; border-collapse: collapse; font-size: .9rem; text-align: left; white-space: nowrap; }
+.team-table caption { text-align: left; color: var(--muted); font-size: .8rem; padding-bottom: 6px; }
+.team-table th, .team-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.team-table thead { background: #edf2ef; }
+.team-table tbody th { color: var(--teal-dark); font-weight: 650; }
 .sources ul { padding-left: 20px; }
 .downloads summary { font-weight: 700; cursor: pointer; }
 #downloads { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: .9rem; }

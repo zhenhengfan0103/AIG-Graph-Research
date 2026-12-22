@@ -3,7 +3,6 @@
 // Edit these fields before publishing. Keep personal details limited to what
 // your course requires and your team agrees to publish.
 const projectInfo = {
-  team: "組別與成員分工待填寫。",
   ai: "本展示網站使用 OpenAI Codex 協助製作頁面、互動圖表與資料整理。圖表數值取自專題附帶的實驗結果。研究過程中的其他 AI 使用情形與人工查核方式請由組員補充。"
 };
 
@@ -193,7 +192,6 @@ byId("inversion-toggle").addEventListener("click", event => {
   byId("inversion-note").hidden = !open;
   document.querySelector(".hero-art").classList.toggle("highlight-inversion", open);
 });
-byId("team-info").textContent = projectInfo.team;
 byId("ai-info").textContent = projectInfo.ai;
 for (const row of [...data.graph_stats].sort((a, b) => a.design.localeCompare(b.design))) {
   const option = el("option", "", row.design);
