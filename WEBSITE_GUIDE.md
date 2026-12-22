@@ -6,7 +6,7 @@
 
 ## 發布前
 
-1. 編輯 `docs/app.js` 最上方的 `projectInfo`，填入組別、成員分工及完整 AI 使用揭露。請由組員核對研究過程與數據。
+1. 在 `docs/index.html` 的成員表更新分工資料，在 `docs/app.js` 的 `projectInfo` 更新 AI 使用揭露。請由組員核對研究過程與數據。
 2. 將 `docs/` 放到完整專案儲存庫根目錄。根目錄亦須包含三支研究腳本、`dataset_tools/`、`openabc_data/` 與 `requirements.txt`。目前 `graph(2)` 只附研究腳本與結果，需與原專案的資料工具和資料合併。
 3. 將檔案提交並推送至 GitHub 公開儲存庫。在儲存庫 Settings → Pages → Build and deployment，選擇 Deploy from a branch，分支選 `main`，目錄選 `/docs`。
 4. 部署完成後，開啟 Pages 顯示的網址。依課程要求將網站網址及公開儲存庫網址填入 `url.txt`。

@@ -123,6 +123,7 @@ code { font-family: ui-monospace, Consolas, monospace; }
 .team-table th, .team-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); }
 .team-table thead { background: #edf2ef; }
 .team-table tbody th { color: var(--teal-dark); font-weight: 650; }
+.panel .source-note, .source-note { font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
 .sources ul { padding-left: 20px; }
 .downloads summary { font-weight: 700; cursor: pointer; }
 #downloads { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: .9rem; }

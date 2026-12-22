@@ -40,6 +40,7 @@
         <button type="button" class="art-toggle" id="inversion-toggle" aria-pressed="false">查看反相邊說明</button>
         <p id="inversion-note" class="art-note" hidden>反相邊將來源訊號取反後傳入 AND 閘。圖中 d 到下方 AND 閘的橘色虛線代表這個動作。</p>
         <p class="art-note">教學示意圖，非資料集中的實際電路。</p>
+        <p class="art-note">來源：本專題依 AIG 定義自行繪製。</p>
       </div>
     </section>
     <section class="metrics" aria-label="研究規模">
@@ -54,6 +55,11 @@
       <div class="flow"><div><b>01</b><h3>分析圖結構</h3><p>萃取規模、扇出、最長路徑與反相比例。</p></div><div><b>02</b><h3>訓練模型</h3><p>比較操作次數、順序及圖特徵組合。</p></div><div><b>03</b><h3>進行對照</h3><p>固定切分，交換圖特徵並重新訓練。</p></div><div><b>04</b><h3>分析誤差</h3><p>逐電路比較 MSE 與特徵置換敏感度。</p></div></div>
       <div class="split-grid"><article class="panel"><span class="tag">set1</span><h3>已知電路，未見序列</h3><p>27 張電路皆出現在訓練與測試。依序列切分，測試新序列的預測。</p></article><article class="panel"><span class="tag warm">set2</span><h3>未見電路</h3><p>14 張訓練、4 張驗證、9 張測試。測試電路的規模也超出訓練範圍。</p></article></div>
       <div class="model-cards"><article><span class="model-code">M1-count</span><h3>操作次數</h3><p>7 種操作的出現比例，所有電路共用同一預測規則。</p></article><article><span class="model-code">M2-order</span><h3>操作次數＋順序</h3><p>再加入 20 步位置編碼，辨識操作順序。</p></article><article><span class="model-code">M2-topo</span><h3>順序＋圖特徵</h3><p>再加入 16 項電路統計，檢驗結構資訊的額外價值。</p></article></div>
+      <article class="panel sources"><h3>指標與預測目標</h3>
+        <p>以每張電路的最終 AND 閘數為目標。依課程協議，對該電路全部 1,500 筆結果計算平均值 μ 與母體標準差 σ，再轉為 z = (y − μ) / σ。若 σ 為 0，程式以 1 作分母。</p>
+        <p><strong>MSE</strong> = (1/n) Σ(ŷᵢ − zᵢ)²，<strong>MAE</strong> = (1/n) Σ|ŷᵢ − zᵢ|。兩者越低代表誤差越小。圖中主要呈現三組種子 1、2、3 的平均 MSE。</p>
+        <p class="source-note">公式來源與實作：課程 <a href="https://github.com/zhenhengfan0103/AIG-Graph-Research/blob/main/dataset_tools/data.py">data.py</a>、<a href="https://github.com/zhenhengfan0103/AIG-Graph-Research/blob/main/dataset_tools/metrics.py">metrics.py</a>；MAE 依絕對誤差平均定義。本段依程式整理。</p>
+      </article>
     </section>
     <section class="section" id="structure">
       <p class="kicker">02 / GRAPH STRUCTURE</p><h2>探索 27 張電路的結構</h2>
@@ -65,6 +71,13 @@
         <div id="graph-stats" class="stat-strip" aria-live="polite"></div>
         <p class="chart-note">測試電路的節點數皆高於訓練與驗證電路。此分佈讓未見電路與規模外推的影響難以分開判定。</p>
       </div>
+      <article class="panel sources"><h3>圖論依據</h3>
+        <p>將 AIG 表示為有向無環圖 G = (V, E)。節點表示輸入、AND 閘或輸出，邊表示訊號傳遞，反相邊另帶反相標記。AND 閘有兩個輸入，拓撲排序可用來計算最長路徑深度。</p>
+        <p>全圖反相比例 = 反相邊數 / 邊數。扇出是節點向後連接的邊數。關鍵路徑反相比例取所有最長路徑的反相比例平均，程式以動態規劃累計路徑數與反相次數。</p>
+        <p class="source-note">公式與方法依本專題 <a href="https://github.com/zhenhengfan0103/AIG-Graph-Research/blob/main/analyze_graphs_final.py">analyze_graphs_final.py</a> 整理。上方散點圖為自行製作，資料來自 <a href="assets/data/graph_stats.csv">graph_stats.csv</a>。資料圖的邊在程式中依訊號方向轉換後分析。</p>
+        <p>結構距離與合成反應的關係另以 27 張電路的 351 組配對檢驗。Spearman ρ = −0.1108，置換檢定 p = 0.2634，最近鄰吻合 2 / 27。此結果不足以支持結構距離能可靠預測反應相似度。</p>
+        <p class="source-note">本專題以 2,000 次電路標籤置換估計雙尾 p 值。數據來源 <a href="assets/data/structure_response_test.json">structure_response_test.json</a>。</p>
+      </article>
     </section>
     <section class="section tinted" id="compare">
       <p class="kicker">03 / MODEL COMPARISON</p><h2>模型比較</h2>
@@ -79,6 +92,8 @@
         <p id="scenario-note" class="chart-note"></p>
       </div>
       <div class="callout"><b>如何解讀？</b> 在 set1，加入圖特徵後 MSE 明顯下降。在 set2 的大型測試電路，誤差上升。規模與未見電路效應尚未完全分離。</div>
+      <p>以 M2-order 為比較基準，set1 測試 MSE 從 0.7774 降至 0.4595，set2 測試則從 0.6730 升至 0.8253。set2 的 M1-count 為 0.6632，在這三個模型中最低。</p>
+      <p class="source-note">圖表由本專題製作，數值取自 <a href="assets/data/ablation_summary.csv">ablation_summary.csv</a>。模型以梯度提升樹比較特徵組合。</p>
     </section>
     <section class="section" id="circuits">
       <p class="kicker">04 / PER-CIRCUIT ANALYSIS</p><h2>逐電路誤差分析</h2>
@@ -89,13 +104,16 @@
         <div id="design-chart" class="bar-chart" aria-live="polite"></div>
         <p id="design-note" class="chart-note"></p>
       </div>
+      <p class="source-note">圖表由本專題製作，資料來源為 <a href="assets/data/set2_design_comparison.csv">set2_design_comparison.csv</a>。</p>
     </section>
     <section class="section tinted" id="evidence">
       <p class="kicker">05 / EXPERIMENTAL EVIDENCE</p><h2>對照實驗與證據</h2>
       <p class="section-intro">交換電路間的圖特徵，觀察模型是否依賴正確的對應關係。測試時打亂與打亂後重訓回答不同問題。</p>
       <div class="split-grid"><article class="panel"><span class="tag">對照 A</span><h3>僅測試時打亂</h3><p>固定模型，交換測試電路的圖特徵。比較真實 MSE 與 100 次打亂的中位數。</p></article><article class="panel"><span class="tag warm">對照 B</span><h3>打亂後重新訓練</h3><p>重新配對電路與圖特徵，再訓練 20 次。檢查固定特徵是否可能充當電路識別線索。</p></article></div>
       <div class="panel evidence-panel"><label for="shuffle-select" class="field-label">選擇對照情境</label><select id="shuffle-select"><option value="set1">set1 測試</option><option value="set2">set2 測試</option><option value="val">set2 驗證</option></select><div id="shuffle-table" aria-live="polite"></div></div>
-      <div class="callout"><b>研究限制</b> 電路數只有 27 張。圖特徵可能充當電路身分線索，仍需更多分組驗證。特徵置換敏感度也會受到特徵相關性影響。標準化使用每張電路全部 1,500 筆真實結果。</div>
+      <p class="source-note">對照資料來源為本專題 <a href="assets/data/shuffle_summary.csv">shuffle_summary.csv</a> 與 <a href="assets/data/shuffle_runs.csv">shuffle_runs.csv</a>。測試時打亂一般使用 100 次，set2 驗證採全部 9 種錯排。重訓預設 20 次。</p>
+      <p>set1 測試時，真實配對 MSE 為 0.4595，打亂中位數為 0.9678。打亂後重訓的結果則與真實配對相近，顯示圖特徵可能提供電路識別線索。set2 測試時，真實配對為 0.8253，打亂中位數為 0.7869，未呈現相同優勢。重訓對照採單一種子，應與三種子平均分開解讀。</p>
+      <div class="callout"><b>研究限制</b> 電路數只有 27 張。圖特徵可能充當電路身分線索，仍需更多分組驗證。特徵置換敏感度也會受到特徵相關性影響。標準化使用每張電路全部 1,500 筆真實結果，包含測試標籤。實際預測新電路時通常無法取得這些統計量，部署前需另行驗證僅使用訓練資料的換算方式。</div>
       <h3 class="gallery-title">完整研究圖表</h3><p class="muted">點選圖表可開啟原始高解析度圖片。</p>
       <div id="gallery" class="gallery"></div>
     </section>
@@ -104,10 +122,11 @@
       <div class="split-grid">
         <article class="panel"><h3>執行方式</h3><p>在含有資料與 <code>dataset_tools</code> 的專案根目錄建立虛擬環境並安裝依賴。</p>
           <pre><code>python -m venv .venv
-python -m pip install -r requirements.txt
-python analyze_graphs_final.py
-python run_final_suite.py
-python plot_results.py</code></pre><p class="muted">請使用虛擬環境內的 Python 執行。完整實驗需 CPU 訓練時間。</p></article>
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe dataset_tools/check_data.py
+.\.venv\Scripts\python.exe analyze_graphs_final.py
+.\.venv\Scripts\python.exe run_final_suite.py
+.\.venv\Scripts\python.exe plot_results.py</code></pre><p class="muted">以上為 Windows PowerShell。macOS / Linux 請將 Python 路徑改為 .venv/bin/python。完整實驗需 CPU 訓練時間。只更新圖表可執行 plot_results.py。</p></article>
         <article class="panel"><h3>成員與分工</h3>
           <div class="team-table-wrap"><table class="team-table">
             <caption>專題成員工作比例</caption>
@@ -119,14 +138,16 @@ python plot_results.py</code></pre><p class="muted">請使用虛擬環境內的 
               <tr><th scope="row">組員</th><td>M1554035</td><td>周佳儀</td><td>25%</td></tr>
             </tbody>
           </table></div>
-          <h3>AI 使用揭露</h3><p id="ai-info"></p></article>
+          <h3>AI 使用揭露</h3><p id="ai-info"></p>
+          <p><strong>組員查核</strong> 組員須核對圖表與原始 CSV、確認切分與指標定義，並於現場說明研究限制。人工查核完成情形請由組員確認。</p></article>
       </div>
       <article class="panel sources"><h3>資料與參考文獻</h3><ul>
-        <li><a href="https://arxiv.org/abs/2110.11292">OpenABC-D 原始論文</a></li>
-        <li><a href="https://zenodo.org/records/6399454">OpenABC-D 官方資料發布頁</a></li>
-        <li><a href="https://github.com/NYU-MLDA/OpenABC">OpenABC 官方程式碼</a></li>
+        <li>Chowdhury、Tan、Karri、Garg，2021，<a href="https://arxiv.org/abs/2110.11292">OpenABC-D: A Large-Scale Dataset For Machine Learning Guided Integrated Circuit Synthesis</a>。</li>
+        <li><a href="https://zenodo.org/records/6399454">OpenABC-D 官方資料發布頁</a>，Zenodo，2022，DOI 10.5281/zenodo.6399454。</li>
+        <li><a href="https://github.com/NYU-MLDA/OpenABC">OpenABC 官方程式碼</a>，NYU-MLDA，資料產生與基準模型來源。</li>
         <li><a href="https://people.eecs.berkeley.edu/~alanmi/abc/abc.htm">ABC 邏輯合成工具</a></li>
-      </ul><p>資料讀取與評測協議由課程提供。圖特徵萃取、消融與打亂實驗由專題研究設計。</p></article>
+      </ul><p><strong>使用範圍</strong> 本專題使用課程提供的 OpenABC-D 子集與 <a href="https://github.com/zhenhengfan0103/AIG-Graph-Research/tree/main/dataset_tools">dataset_tools</a> 資料讀取、固定切分、標籤標準化及 MSE 評測工具。官方 OpenABC 為資料來源，網站未執行 ABC 合成工具。圖特徵萃取、模型比較、打亂實驗與圖表由本專題整理製作。</p>
+      <p class="source-note">各圖資料取自 results_final/。圖表由 <a href="https://github.com/zhenhengfan0103/AIG-Graph-Research/blob/main/plot_results.py">plot_results.py</a> 產生，網站互動圖表依同一批結果改製。</p></article>
       <details class="panel downloads"><summary>下載實驗資料與紀錄</summary><div id="downloads"></div></details>
     </section>
   </main>

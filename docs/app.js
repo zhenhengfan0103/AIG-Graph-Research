@@ -3,7 +3,7 @@
 // Edit these fields before publishing. Keep personal details limited to what
 // your course requires and your team agrees to publish.
 const projectInfo = {
-  ai: "本展示網站使用 OpenAI Codex 協助製作頁面、互動圖表與資料整理。圖表數值取自專題附帶的實驗結果。研究過程中的其他 AI 使用情形與人工查核方式請由組員補充。"
+  ai: "本網站使用 OpenAI Codex 協助撰寫頁面、互動圖表、來源標示與資料整理。已透過程式檢查頁面資料來源及輸出檔案，圖表數值取自 results_final。組員仍須人工核對數值與研究結論。研究其他階段的 AI 使用情形請由組員補充。"
 };
 
 const data = window.RESEARCH_DATA;
@@ -146,13 +146,13 @@ function showGraph(name) {
 }
 
 const figures = [
-  ["fig1_scale_inversion_gap.png", "圖 1 · 電路規模與反相邊比例"],
-  ["fig2_critical_path_inversion.png", "圖 2 · 最長路徑與全圖反相比例"],
-  ["fig3_ablation_overview.png", "圖 3 · 模型消融比較"],
-  ["fig4_shuffle_placebo_distributions.png", "圖 4 · 打亂安慰劑對照"],
-  ["fig5_set2_error_attribution.png", "圖 5 · 逐電路誤差與特徵敏感度"]
+  ["fig1_scale_inversion_gap.png", "圖 1 · 電路規模與反相邊比例", "graph_stats.csv"],
+  ["fig2_critical_path_inversion.png", "圖 2 · 最長路徑與全圖反相比例", "graph_stats.csv"],
+  ["fig3_ablation_overview.png", "圖 3 · 模型消融比較", "ablation_summary.csv"],
+  ["fig4_shuffle_placebo_distributions.png", "圖 4 · 打亂安慰劑對照", "shuffle_runs.csv、shuffle_summary.csv"],
+  ["fig5_set2_error_attribution.png", "圖 5 · 逐電路誤差與特徵敏感度", "set2_design_comparison.csv、set2_perm_importance.csv"]
 ];
-for (const [file, caption] of figures) {
+for (const [file, caption, source] of figures) {
   const link = el("a");
   link.href = "assets/figures/" + file;
   link.target = "_blank";
@@ -161,7 +161,7 @@ for (const [file, caption] of figures) {
   img.src = link.href;
   img.alt = caption;
   img.loading = "lazy";
-  link.append(img, el("span", "", caption));
+  link.append(img, el("span", "", caption + " · 本專題繪製，來源 " + source));
   byId("gallery").append(link);
 }
 

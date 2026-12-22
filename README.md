@@ -36,7 +36,7 @@ python -m venv .venv
 ## 來源與揭露
 
 資料來源、授權說明與課程工具請見 [CREDITS.md](CREDITS.md)。
-網站的成員分工與 AI 使用揭露可在 `docs/app.js` 的 `projectInfo` 更新。
+網站的成員分工表可在 `docs/index.html` 更新，AI 使用揭露位於 `docs/app.js` 的 `projectInfo`。
 研究使用的完整 AI 工具、範圍與查核方式請由組員確認後填寫。
 
 發布設定與網站更新方式見 [WEBSITE_GUIDE.md](WEBSITE_GUIDE.md)。
