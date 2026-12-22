@@ -3,7 +3,7 @@
 // Edit these fields before publishing. Keep personal details limited to what
 // your course requires and your team agrees to publish.
 const projectInfo = {
-  ai: "本網站使用 OpenAI Codex 協助撰寫頁面、互動圖表、來源標示與資料整理。已透過程式檢查頁面資料來源及輸出檔案，圖表數值取自 results_final。組員仍須人工核對數值與研究結論。研究其他階段的 AI 使用情形請由組員補充。"
+  ai: "本專題使用 Claude、Gemini 與 OpenAI Codex 協助內容整理及網站製作。網站圖表取自 results_final，已透過程式核對資料與輸出檔案。"
 };
 
 const data = window.RESEARCH_DATA;
