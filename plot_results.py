@@ -310,7 +310,7 @@ def plot_fig5_set2_attribution(design_df: pd.DataFrame, imp_df: pd.DataFrame) ->
     h = 0.26
 
     ax1.barh(y - h, df["M1-count"], height=h, color=C_TEAL, label="M1-count (sequence only)")
-    ax1.barh(y, df["M1-sf"], height=h, color="#60A5FA", label="M1-sf (count + scale-free)")
+    ax1.barh(y, df["M2-order"], height=h, color="#60A5FA", label="M2-order (sequence order)")
     ax1.barh(y + h, df["M2-topo"], height=h, color=C_CORAL, alpha=0.88, label="M2-topo (order + full topo)")
     ax1.axvline(1.0, color=C_SLATE, linestyle="--", linewidth=1.1, label="M0-mean (1.00)")
 
